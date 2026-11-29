@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://MaxTorop.github.io/sitemap.xml
+Sitemap: https://maxtorop.github.io/sitemap.xml
