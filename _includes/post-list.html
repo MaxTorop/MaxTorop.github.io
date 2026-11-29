@@ -1,0 +1,18 @@
+{%- comment -%}
+  Usage: {% include post-list.html limit=3 %}  (omit limit to list every post)
+{%- endcomment -%}
+<ol class="posts">
+  {%- for post in site.posts limit: include.limit %}
+  <li>
+    <a class="posts__item" href="{{ post.url | relative_url }}">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      <span>
+        <span class="posts__title">{{ post.title }}</span>
+        {%- if post.description %}
+        <span class="posts__dek">{{ post.description }}</span>
+        {%- endif %}
+      </span>
+    </a>
+  </li>
+  {%- endfor %}
+</ol>

@@ -1,0 +1,11 @@
+<nav class="nav wrap" aria-label="Main">
+  <a class="nav__home" href="{{ '/' | relative_url }}">~/max</a>
+  <ul class="nav__links">
+    <li><a href="{{ '/#about' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>about</a></li>
+    <li><a href="{{ '/publications/' | relative_url }}"{% if page.url == '/publications/' %} aria-current="page"{% endif %}>publications</a></li>
+    {%- if site.posts.size > 0 %}
+    <li><a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>writing</a></li>
+    {%- endif %}
+    <li><a href="{{ site.resume | relative_url }}">résumé ↗</a></li>
+  </ul>
+</nav>
