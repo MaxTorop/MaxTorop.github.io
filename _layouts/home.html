@@ -1,0 +1,62 @@
+---
+layout: default
+---
+{%- assign effect = site.hero_effect | default: "none" -%}
+<header class="hero{% if effect != "none" %} hero--effect{% endif %}">
+  {%- if effect != "none" %}
+  <canvas class="hero__canvas" aria-hidden="true" data-hero-effect="{{ effect }}"></canvas>
+  {%- endif %}
+  <div class="hero__shade" aria-hidden="true"></div>
+  {% include nav.html %}
+  <div class="hero__body wrap">
+    <p class="hero__role">{{ site.role }}</p>
+    <h1 class="hero__name">{{ site.title }}</h1>
+    <ul class="pills">
+      <li><a class="pill" href="mailto:{{ site.email }}">email</a></li>
+      {%- for link in site.links %}
+      <li><a class="pill" href="{{ link.url }}">{{ link.label }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section id="about" class="about">
+    <img class="about__photo" src="{{ '/assets/img/headshot.jpg' | relative_url }}" alt="Photo of {{ site.author }}" width="220" height="220">
+    <div class="prose about__text">
+      {{ content }}
+    </div>
+  </section>
+
+  <section class="section" id="news">
+    <div class="section__head">
+      <h2>News</h2>
+      <a class="more" href="{{ '/news/' | relative_url }}">all news →</a>
+    </div>
+    {% include news-list.html limit=site.news_limit %}
+  </section>
+
+  <section class="section" id="publications">
+    <div class="section__head">
+      <h2>Selected publications</h2>
+      <a class="more" href="{{ '/publications/' | relative_url }}">all publications →</a>
+    </div>
+    <div class="pubs pubs--cards">
+      {% bibliography --query @*[selected=true]* --group_by none %}
+    </div>
+  </section>
+
+  {%- if site.posts.size > 0 %}
+  <section class="section" id="writing">
+    <div class="section__head">
+      <h2>Writing</h2>
+      <a class="more" href="{{ '/blog/' | relative_url }}">all posts →</a>
+    </div>
+    {% include post-list.html limit=3 %}
+  </section>
+  {%- endif %}
+</main>
+
+{%- if effect != "none" %}
+<script src="{{ '/assets/js/hero.js' | relative_url }}" defer></script>
+{%- endif %}

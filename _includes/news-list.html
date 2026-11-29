@@ -1,0 +1,13 @@
+{%- comment -%}
+  News items live in _news/ as small markdown files with a date.
+  Usage: {% include news-list.html limit=5 %}  (omit limit to show everything)
+{%- endcomment -%}
+{%- assign items = site.news | sort: "date" | reverse -%}
+<ol class="news">
+  {%- for item in items limit: include.limit %}
+  <li class="news__item{% if forloop.first %} news__item--latest{% endif %}">
+    <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %Y" }}</time>
+    <div>{{ item.content | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
+  </li>
+  {%- endfor %}
+</ol>
