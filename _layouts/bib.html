@@ -55,7 +55,12 @@
       {%- endif %}
       <details class="pub__bib">
         <summary>bibtex</summary>
+        {%- assign citation = site.data.citations[entry.key] %}
+        {%- if citation %}
+        <pre><code>{{ citation | strip | xml_escape }}</code></pre>
+        {%- else %}
         <pre><code>{{ entry.bibtex | hide_custom_bibtex | xml_escape }}</code></pre>
+        {%- endif %}
       </details>
     </div>
   </div>

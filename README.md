@@ -35,6 +35,10 @@ understands (they're stripped from the BibTeX visitors copy):
 - `arxiv={2608.02957}`, `code={...}`, `poster={...}`, `html={...}`, `pdf={...}`
 - `abbr={...}`: a short venue label, if the booktitle/journal is long
 
+The "bibtex" toggle under each paper shows its `papers.bib` entry. To show a
+different citation instead (say, the one Google Scholar gives), paste it into
+`_data/citations.yml` under the paper's key; that file explains the format.
+
 ## Writing a blog post
 
 1. Add a Markdown file to `_posts/` named `YYYY-MM-DD-short-title.md`.

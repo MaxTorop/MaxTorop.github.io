@@ -1,0 +1,22 @@
+# Exact BibTeX to show under a paper's "bibtex" toggle, keyed by the entry's
+# key in _bibliography/papers.bib. Use this when the citation people should copy
+# differs from the entry that drives the site (e.g. Google Scholar's version).
+# Papers not listed here show their papers.bib entry, minus the site-only fields.
+
+torop2026inverted: |
+  @article{torop2026inverted,
+    title={Inverted detection and control in steering vectors},
+    author={Torop, Max and Masoomi, Aria and Dy, Jennifer},
+    journal={arXiv preprint arXiv:2608.02957},
+    year={2026}
+  }
+
+torop2025DISCO: |
+  @article{torop2026disco,
+    title={DISCO: Disentangled Communication Steering for Large Language Models},
+    author={Torop, Max and Masoomi, Aria and Eskandar, Masih and Dy, Jennifer},
+    journal={Advances in Neural Information Processing Systems},
+    volume={38},
+    pages={57803--57855},
+    year={2026}
+  }
